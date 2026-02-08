@@ -10,7 +10,7 @@ public class StoreItem
     private final Integer stockAvailable;
     private final String packagingType;
 
-    public StoreItem(StoreItemBuilder builder) {
+    private StoreItem(StoreItemBuilder builder) {
         this.name = builder.name;
         this.price = builder.price;
         this.shortDescription = builder.shortDescription;
