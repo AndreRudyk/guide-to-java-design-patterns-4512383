@@ -5,6 +5,8 @@ public class App {
     public static void main(String[] args) {
         var context = "hello world";
         System.out.println(context);
+        AddPeriod addPeriod = new AddPeriod();
+        System.out.println(addPeriod.interpret(context));
     }
 
 }
