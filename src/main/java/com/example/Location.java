@@ -1,11 +1,21 @@
 package com.example;
 
+import java.beans.PropertyChangeListener;
+import java.beans.PropertyChangeSupport;
+
 public class Location {
 
     private String weatherEvent;
 
+    public PropertyChangeSupport support = new PropertyChangeSupport(this);
+
     public void setWeatherEvent(String weatherEvent) {
+        support.firePropertyChange("weatherEvent", this.weatherEvent, weatherEvent);
         this.weatherEvent = weatherEvent;
+    }
+
+    public void addPropertyChangeListener(PropertyChangeListener listener) {
+        support.addPropertyChangeListener(listener);
     }
 
 }
