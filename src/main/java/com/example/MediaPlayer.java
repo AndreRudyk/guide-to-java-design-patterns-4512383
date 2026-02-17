@@ -1,20 +1,15 @@
 package com.example;
 
 public class MediaPlayer {
-    private boolean isPlaying;
+
+    private MediaPlayerState state;
 
     public MediaPlayer() {
-        this.isPlaying = false;
+        this.state = new MediaPlayerPausedState();
     }
 
     public void pressButton() {
-        if (this.isPlaying) {
-            pause();
-            this.isPlaying = false;
-        } else {
-            play();
-            this.isPlaying = true;
-        }
+        state.pressButton(this);
     }
 
     public void play() {
@@ -27,4 +22,7 @@ public class MediaPlayer {
         System.out.println("Displaying play icon");
     }
 
+    public void setState(MediaPlayerState state) {
+        this.state = state;
+    }
 }
